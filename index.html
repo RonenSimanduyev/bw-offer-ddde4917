@@ -475,6 +475,38 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 .bwo-ft a { color: #fff; }
 .bwo-ft small { color: #bdb8d6; font-size: 14px; }
 @media (max-width: 767px) { .bwo-pk--2 { grid-template-columns: minmax(0, 1fr); } .bwo-hd img { height: 32px; } .bwo-hd .bwo-hd__tel { display: none; } }
+.bwo-pa-sec { background: var(--p26-i); color: #fff; padding: var(--p26-sec) var(--p26-gut); margin-top: var(--p26-sec); }
+.bwo-pa__head { margin-bottom: clamp(24px, 16px + 2vw, 48px); }
+.bwo-pa__head h2 { font-size: var(--p26-h2); line-height: 1.06; color: #fff; }
+.bwo-pa__head p { font-size: var(--p26-lead); line-height: 1.45; color: #d9d5ee; margin-top: 10px; max-width: 34ch; }
+.bwo-pa { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(20px, 10px + 2.5vw, 56px); align-items: start; }
+.bwo-pa__nav { display: flex; flex-direction: column; gap: 10px; }
+.bwo-pa__nav button { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: start; font: inherit; font-size: clamp(18px, 16px + .5vw, 22px); line-height: 1.3; color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 16px 20px; cursor: pointer; transition: background .2s, color .2s; }
+.bwo-pa__nav button::after { content: "←"; font-size: 20px; opacity: .6; }
+.bwo-pa__nav button:hover { background: rgba(255,255,255,.14); }
+.bwo-pa__nav button[aria-selected="true"] { background: var(--p26-l); color: var(--p26-i); border-color: var(--p26-l); }
+.bwo-pa__nav button[aria-selected="true"]::after { opacity: 1; }
+.bwo-pa__it { display: none; background: #fff; color: var(--p26-i); border-radius: var(--p26-rb); overflow: hidden; }
+.bwo-pa__it.is-on { display: block; }
+.bwo-pa__tx { padding: clamp(18px, 14px + 1vw, 28px); }
+.bwo-pa__tx h3 { font-size: clamp(22px, 18px + 1vw, 32px); line-height: 1.15; }
+.bwo-pa__tx p { font-size: var(--p26-body); line-height: 1.5; color: #3d3954; margin-top: 6px; }
+.bwo-pa__it--t .bwo-pa__tx { min-height: 220px; display: flex; flex-direction: column; justify-content: center; }
+.bwo-pa__shot { margin: 0; background: #F4F4F6; border-top: 1px solid var(--p26-line); }
+.bwo-pa__shot img { display: block; width: 100%; height: auto; }
+.bwo-pa__note { font-size: 14px; color: #bdb8d6; margin-top: 14px; }
+@media (max-width: 767px) {
+  .bwo-pa { grid-template-columns: minmax(0, 1fr); }
+  .bwo-pa__nav { display: none; }
+  .bwo-pa__items { display: flex; flex-direction: column; gap: 14px; }
+  .bwo-pa__it { display: block; }
+  .bwo-pa__it--t .bwo-pa__tx { min-height: 0; }
+  .bwo-pa__tx { padding: 18px 18px 14px; }
+  .bwo-pa__tx h3 { font-size: 22px; }
+  .bwo-pa__tx p { font-size: 17px; }
+  .bwo-pa__shot { position: relative; overflow: hidden; aspect-ratio: calc(var(--cw) / var(--ch)); }
+  .bwo-pa__shot img { position: absolute; max-width: none; width: calc(100% * var(--w) / var(--cw)); height: auto; left: calc(-100% * var(--x) / var(--cw)); top: calc(-100% * var(--y) / var(--ch)); }
+}
 </style><style>@font-face{font-family:"Fb Coherenti Sans";src:url("fonts/coherenti-regular.woff") format("woff");font-weight:400;font-display:swap}@font-face{font-family:"Coherenti Black";src:url("fonts/coherenti-black.woff") format("woff");font-weight:400;font-display:swap}</style></head>
 
 <body class="rtl wp-singular service-template-default single single-service postid-1991 wp-embed-responsive wp-theme-ronen lang-he">
@@ -504,27 +536,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
  </div>
 </section>
 
-<section class="p26s-sec p26s-sec--s" id="portal" aria-labelledby="bwo-pt-t">
+<section class="bwo-pa-sec" id="portal" aria-labelledby="bwo-pt-t">
  <div class="p26s-w">
-  <div class="p26s-sh"><h2 id="bwo-pt-t">האזור האישי</h2><p>מה רואים בכל רגע, בלי לחכות לדוח.</p></div>
-  <div class="svc2-portal__grid bwo-tabs" data-bwo-tabs="">
-   <div class="svc2-portal__list" role="tablist" aria-orientation="vertical" aria-label="מה יש באזור האישי">
-    <button type="button" role="tab" id="bwo-t-0" aria-controls="bwo-p-0" aria-selected="true"><span class="svc2-portal__n">01</span><span><b>מאמרים</b><span>האזנה לכל מאמר. הערה על משפט הופכת לכלל שהכותב לומד, אחרי שאנחנו מאשרים אותו.</span></span></button>
-    <button type="button" role="tab" id="bwo-t-1" aria-controls="bwo-p-1" aria-selected="false" tabindex="-1"><span class="svc2-portal__n">02</span><span><b>דוחות</b><span>כל הדוחות החודשיים במקום אחד, להורדה כ-PDF.</span></span></button>
-    <button type="button" role="tab" id="bwo-t-2" aria-controls="bwo-p-2" aria-selected="false" tabindex="-1"><span class="svc2-portal__n">03</span><span><b>מראיין</b><span>שאלות מאיתנו על מה שאתם יודעים מהשטח. התשובות שלכם נכנסות למאמרים.</span></span></button>
-    <button type="button" role="tab" id="bwo-t-3" aria-controls="bwo-p-3" aria-selected="false" tabindex="-1"><span class="svc2-portal__n">04</span><span><b>מעקב מילות מפתח</b><span>עד 50 חיפושים שתבחרו, עם המקום בגוגל ומגמה שבועית.</span></span></button>
-    <button type="button" role="tab" id="bwo-t-4" aria-controls="bwo-p-4" aria-selected="false" tabindex="-1"><span class="svc2-portal__n">05</span><span><b>מדד AI</b><span>כמה פעמים כלי AI קראו עמודים באתר, וכמה גולשים הגיעו מהם.</span></span></button>
-   </div>
-   <div class="svc2-portal__screen">
-    <div class="svc2-portal__bar" aria-hidden="true"><i></i><i></i><i></i><span>האזור האישי</span></div>
-    <figure class="svc2-portal__shot" id="bwo-p-0" role="tabpanel" aria-labelledby="bwo-t-0"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-articles.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: מאמרים לאישור" width="1068" height="1060"></figure>
-    <figure class="svc2-portal__shot bwo-txt" id="bwo-p-1" role="tabpanel" aria-labelledby="bwo-t-1" hidden=""><b>דוחות</b><p>בסוף כל חודש: מה עשינו ומה השתנה בגוגל. כל הדוחות נשמרים באזור האישי ואפשר להוריד כל אחד כ-PDF.</p></figure>
-    <figure class="svc2-portal__shot bwo-txt" id="bwo-p-2" role="tabpanel" aria-labelledby="bwo-t-2" hidden=""><b>מראיין</b><p>אנחנו שואלים, אתם עונים בכתב: אילו שאלות לקוחות שואלים, איזה מוצר מתאים למי, ממה כדאי להיזהר. ככה המאמרים מביאים את הניסיון שלכם ולא טקסט כללי.</p></figure>
-    <figure class="svc2-portal__shot" id="bwo-p-3" role="tabpanel" aria-labelledby="bwo-t-3" hidden=""><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-keywords.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: מעקב חיפושים" width="785" height="660" loading="lazy"></figure>
-    <figure class="svc2-portal__shot" id="bwo-p-4" role="tabpanel" aria-labelledby="bwo-t-4" hidden=""><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-ai.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: כניסות מכלי AI" width="785" height="550" loading="lazy"></figure>
-    <p class="svc2-portal__note">הצילומים מחשבון הדגמה, לא מלקוח אמיתי.</p>
-   </div>
+  <div class="bwo-pa__head"><h2 id="bwo-pt-t">האזור האישי שלכם</h2><p>מקום אחד שבו רואים מה עשינו, מה זה הביא, ומה מחכה לאישור שלכם.</p></div>
+  <div class="bwo-pa" data-bwo-tabs="">
+   <div class="bwo-pa__nav" role="tablist" aria-label="מה יש באזור האישי"><button type="button" role="tab" id="bwo-t-0" aria-controls="bwo-p-0" aria-selected="true"><span>שומעים ומאשרים כל מאמר</span></button><button type="button" role="tab" id="bwo-t-1" aria-controls="bwo-p-1" aria-selected="false" tabindex="-1"><span>כל הדוחות במקום אחד</span></button><button type="button" role="tab" id="bwo-t-2" aria-controls="bwo-p-2" aria-selected="false" tabindex="-1"><span>המומחיות שלכם נכנסת למאמרים</span></button><button type="button" role="tab" id="bwo-t-3" aria-controls="bwo-p-3" aria-selected="false" tabindex="-1"><span>רואים איפה אתם בגוגל</span></button><button type="button" role="tab" id="bwo-t-4" aria-controls="bwo-p-4" aria-selected="false" tabindex="-1"><span>רואים מי מגיע מצ'אט ג'יפיטי</span></button></div>
+   <div class="bwo-pa__items"><article class="bwo-pa__it is-on" id="bwo-p-0" role="tabpanel" aria-labelledby="bwo-t-0"><div class="bwo-pa__tx"><h3>שומעים ומאשרים כל מאמר</h3><p>מאזינים למאמר, מעירים על משפט ומאשרים לפני שהוא עולה.</p></div><figure class="bwo-pa__shot" style="--w:1068;--h:1060;--x:0;--y:70;--cw:560;--ch:150"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-articles.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: האזנה ואישור מאמר" width="1068" height="1060" loading="lazy"></figure></article><article class="bwo-pa__it bwo-pa__it--t" id="bwo-p-1" role="tabpanel" aria-labelledby="bwo-t-1"><div class="bwo-pa__tx"><h3>כל הדוחות במקום אחד</h3><p>כל דוח חודשי נשמר באזור האישי, להורדה כ-PDF.</p></div></article><article class="bwo-pa__it bwo-pa__it--t" id="bwo-p-2" role="tabpanel" aria-labelledby="bwo-t-2"><div class="bwo-pa__tx"><h3>המומחיות שלכם נכנסת למאמרים</h3><p>עונים בכתב על שאלות מאיתנו, והתשובות נכנסות למאמרים.</p></div></article><article class="bwo-pa__it" id="bwo-p-3" role="tabpanel" aria-labelledby="bwo-t-3"><div class="bwo-pa__tx"><h3>רואים איפה אתם בגוגל</h3><p>עד 50 חיפושים שבחרתם, עם המקום בגוגל ומגמה שבועית.</p></div><figure class="bwo-pa__shot" style="--w:785;--h:660;--x:515;--y:118;--cw:270;--ch:225"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-keywords.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: חיפושים שעלו בגוגל" width="785" height="660" loading="lazy"></figure></article><article class="bwo-pa__it" id="bwo-p-4" role="tabpanel" aria-labelledby="bwo-t-4"><div class="bwo-pa__tx"><h3>רואים מי מגיע מצ'אט ג'יפיטי</h3><p>כמה גולשים הגיעו מכלי AI, וכמה פעמים הם קראו עמודים באתר.</p></div><figure class="bwo-pa__shot" style="--w:785;--h:550;--x:265;--y:135;--cw:505;--ch:135"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-ai.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: כניסות מכלי AI" width="785" height="550" loading="lazy"></figure></article></div>
   </div>
+  <p class="bwo-pa__note">הצילומים מחשבון הדגמה, לא מלקוח אמיתי.</p>
  </div>
 </section>
 
@@ -553,12 +572,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
    <article class="p26s-card p26s-card--w bwo-pk__c bwo-pk__c--rec">
     <span class="bwo-rec">מומלצת</span>
     <span class="p26s-chip">מתקדמת</span>
-    <p class="bwo-pk__price"><b>6,000 ₪</b><span>לחודש</span></p>
+    <p class="bwo-pk__price"><b>5,000 ₪</b><span>לחודש</span></p>
     <ul class="bwo-pk__l"><li><b>5</b> מאמרים</li><li><b>3</b> קישורים מאתרים אחרים</li><li><b>8</b> שעות קידום</li><li><b>5</b> שעות שדרוג האתר</li><li>אזור אישי מלא</li><li>ניהול ביקורות גוגל</li></ul>
    </article>
    <article class="p26s-card p26s-card--i bwo-pk__c">
     <span class="p26s-chip">מקיפה</span>
-    <p class="bwo-pk__price"><b>10,000 ₪</b><span>לחודש</span></p>
+    <p class="bwo-pk__price"><b>9,000 ₪</b><span>לחודש</span></p>
     <ul class="bwo-pk__l"><li><b>10</b> מאמרים</li><li><b>7</b> קישורים מאתרים אחרים</li><li><b>14</b> שעות קידום</li><li><b>6</b> שעות שדרוג האתר</li><li>אזור אישי מלא</li><li>ניהול ביקורות גוגל</li></ul>
    </article>
   </div>
@@ -605,7 +624,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe>
 
 
-<div><div class="grecaptcha-badge" data-style="bottomright" style="width: 256px; height: 60px; display: block; transition: right 0.3s; position: fixed; bottom: 14px; right: -186px; box-shadow: gray 0px 0px 5px; border-radius: 2px; overflow: hidden;"><div class="grecaptcha-logo"><iframe title="reCAPTCHA" width="256" height="60" role="presentation" name="a-ucmmgv8p3gt" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6Lfr19MtAAAAAGG02OL9cBMyH_m5H9myV7LnDbsW&amp;co=aHR0cHM6Ly9yb25lbi13ZWIuY29tOjQ0Mw..&amp;hl=en&amp;v=iIMlVqyIGPIhVKfa-y7tyNNN&amp;size=invisible&amp;anchor-ms=20000&amp;execute-ms=30000&amp;ovv=CADq00gF&amp;cb=uigqkxpn5qfw"></iframe></div><div class="grecaptcha-error"></div><textarea id="g-recaptcha-response-100000" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div><iframe style="display: none;"></iframe></div><script>
+<div><div class="grecaptcha-badge" data-style="bottomright" style="width: 256px; height: 60px; display: block; transition: right 0.3s; position: fixed; bottom: 14px; right: -186px; box-shadow: gray 0px 0px 5px; border-radius: 2px; overflow: hidden;"><div class="grecaptcha-logo"><iframe title="reCAPTCHA" width="256" height="60" role="presentation" name="a-cismfa5l65q6" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6Lfr19MtAAAAAGG02OL9cBMyH_m5H9myV7LnDbsW&amp;co=aHR0cHM6Ly9yb25lbi13ZWIuY29tOjQ0Mw..&amp;hl=en&amp;v=iIMlVqyIGPIhVKfa-y7tyNNN&amp;size=invisible&amp;anchor-ms=20000&amp;execute-ms=30000&amp;ovv=CADq00gF&amp;cb=x8vcjr76m2hn"></iframe></div><div class="grecaptcha-error"></div><textarea id="g-recaptcha-response-100000" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div><iframe style="display: none;"></iframe></div><script>
 document.querySelectorAll('[data-bwo-tabs]').forEach(function (g) {
   var tabs = g.querySelectorAll('[role=tab]');
   tabs.forEach(function (t) {
@@ -614,7 +633,7 @@ document.querySelectorAll('[data-bwo-tabs]').forEach(function (g) {
         var on = x === t;
         x.setAttribute('aria-selected', on ? 'true' : 'false');
         x.tabIndex = on ? 0 : -1;
-        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+        document.getElementById(x.getAttribute('aria-controls')).classList.toggle('is-on', on);
       });
     });
   });
