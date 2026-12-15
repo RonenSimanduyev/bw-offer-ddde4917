@@ -438,6 +438,21 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 .bwo-btn-w:hover { background: var(--p26-i); color: #fff; }
 @media (max-width: 1023px) { .bwo-pk, .bwo-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .bwo-pk, .bwo-gal, .bwo-z { grid-template-columns: minmax(0, 1fr); } }
+.bwo-why { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; counter-reset: w; align-self: center; }
+.bwo-why li { counter-increment: w; background: #fff; border-radius: var(--p26-rb); box-shadow: 0 0 0 1px var(--p26-line); padding: clamp(18px, 14px + 1vw, 28px); padding-inline-start: calc(clamp(18px, 14px + 1vw, 28px) + 52px); position: relative; display: flex; flex-direction: column; gap: 6px; }
+.bwo-why li::before { content: "0" counter(w); position: absolute; inset-inline-start: clamp(18px, 14px + 1vw, 28px); top: clamp(18px, 14px + 1vw, 28px); font-family: var(--p26-display); color: var(--p26-p); font-size: 22px; line-height: 1.2; }
+.bwo-why b { font-size: clamp(19px, 17px + .5vw, 24px); color: var(--p26-i); line-height: 1.25; }
+.bwo-why span { font-size: var(--p26-small); line-height: 1.5; color: #3d3954; }
+.bwo-tabs { margin-top: 0; }
+.bwo-story { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(20px, 10px + 3vw, 64px); align-items: center; }
+.bwo-story h2 { font-size: clamp(28px, 20px + 2vw, 52px); line-height: 1.1; margin: 6px 0 8px; }
+.bwo-story p { font-size: var(--p26-lead) !important; line-height: 1.45; color: var(--p26-i) !important; }
+.bwo-story .p26s-note { font-size: 14px !important; color: var(--p26-m) !important; }
+.bwo-story__n { display: flex; flex-direction: column; gap: 10px; }
+.bwo-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: clamp(24px, 16px + 2vw, 48px); }
+.bwo-cta p { font-size: var(--p26-lead); margin-inline-end: 8px; }
+.bwo-ltr { direction: ltr; }
+@media (max-width: 767px) { .bwo-story { grid-template-columns: minmax(0, 1fr); } .bwo-cta .p26-btn { flex: 1 1 100%; } }
 </style><style>@font-face{font-family:"Fb Coherenti Sans";src:url("fonts/coherenti-regular.woff") format("woff");font-weight:400;font-display:swap}@font-face{font-family:"Coherenti Black";src:url("fonts/coherenti-black.woff") format("woff");font-weight:400;font-display:swap}</style></head>
 
 <body class="rtl wp-singular service-template-default single single-service postid-1991 wp-embed-responsive wp-theme-ronen lang-he">
@@ -604,176 +619,82 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
  <div class="p26s-hero__b">
   <div class="p26s-hero__txt">
    <span class="p26-kick">הצעה לבסטוואי ישראל</span>
-   <h1 id="bwo-h1" class="p26s-hero__title">קידום אורגני לבסטוואי <span class="p26-hl">לקראת 2027</span></h1>
-   <p class="p26s-hero__lead">רום, ריכזתי כאן את מה שאנחנו מציעים: מה נעשה בכל חודש, שלוש חבילות לבחירה, איך נראה האזור האישי ומה השגנו ללקוחות אחרים.</p>
-   <div class="p26s-hero__actions">
-    <a class="p26-btn p26-btn--l" href="#packages">לחבילות ולמחירים</a>
-    <a class="p26-btn p26-btn--o" href="#contact">לשיחה עם רונן</a>
-   </div>
-   <p class="p26s-hero__hint">את האתר שלכם אנחנו כבר מתחזקים, כך שהתיקונים באתר נעשים אצלנו בלי לחכות למתכנת.</p>
+   <h1 id="bwo-h1" class="p26s-hero__title">קידום אורגני <span class="p26-hl">לקראת 2027</span></h1>
+   <p class="p26s-hero__lead">רום, בקצרה: מה מיוחד אצלנו, איך זה נראה, תוצאה אחת ושלוש חבילות.</p>
+   <div class="p26s-hero__actions"><a class="p26-btn p26-btn--l" href="#packages">ישר למחירים</a></div>
   </div>
-  <div class="p26s-res">
-   <p class="p26s-res__label">לקוחות שלנו, לפני ואחרי</p>
-   <div class="p26s-res__g">
-    <a class="p26s-res__c" href="#results"><span class="p26s-res__w">חנות קוסמטיקה · הכנסות מגוגל</span><b class="p26s-res__v">31,893 ₪</b><span class="p26s-res__was">היה 14,502 ₪</span><span class="p26s-up">+120%</span></a>
-    <a class="p26s-res__c" href="#results"><span class="p26s-res__w">חנות ריהוט · הכנסות מגוגל</span><b class="p26s-res__v">175,924 ₪</b><span class="p26s-res__was">היה 77,495 ₪</span><span class="p26s-up">+127%</span></a>
-    <a class="p26s-res__c" href="#results"><span class="p26s-res__w">רופא מומחה · פניות בחודש</span><b class="p26s-res__v">36</b><span class="p26s-res__was">היה 4</span><span class="p26s-up">+800%</span></a>
-    <a class="p26s-res__c" href="#results"><span class="p26s-res__w">חברת טיולים · כניסות מגוגל</span><b class="p26s-res__v">4,360</b><span class="p26s-res__was">היה 2,879</span><span class="p26s-up">+51%</span></a>
-   </div>
-  </div>
- </div>
-</section>
-
-
-<section class="p26s-sec" id="goal" aria-labelledby="bwo-goal-t">
- <div class="p26s-w">
-  <div class="p26s-sh"><h2 id="bwo-goal-t">ראשונים <span class="p26-hl">בכל פרמטר</span></h2><p>כתבת שזו המטרה. ככה היא נראית בדוח של זאפ שצירפת, ומה תראו אצלנו.</p></div>
-  <div class="bwo-z">
-   <div class="p26s-card p26s-card--w bwo-z__c">
-    <span class="p26s-chip">בדוח של זאפ, יוני 2026</span>
-    <h3>חלק מהביטויים כבר במקום הראשון, וחלק רחוקים מהעמוד הראשון</h3>
-    <ul>
-     <li>במקום הראשון: בריכה ביתית, מערכת ספא ביתית, ג'קוזי בסט וואי, בסט וואי בריכות.</li>
-     <li>רחוקים: מתנפחי מים לחצר במקום 23, טרמפולינות במקום 19, פארק מים מתנפח במקום 25.</li>
-     <li>הדוח מראה כניסות ומקומות של 51 ביטויים, אבל לא מה נעשה באתר באותו חודש: אילו מאמרים נכתבו, אילו קישורים הושגו ומה תוקן.</li>
-    </ul>
-   </div>
-   <div class="p26s-card p26s-card--p bwo-z__c">
-    <span class="p26s-chip">אצלנו</span>
-    <h3>רואים מה נעשה ומה זה עשה</h3>
-    <ul>
-     <li>תבחרו עד 50 חיפושים, ותראו באזור האישי באיזה מקום אתם בכל אחד מהם.</li>
-     <li>תוצאות כל שבוע, ישר מגוגל: כמה פעמים האתר הופיע בחיפוש, כמה לחצו ובאיזה מקום.</li>
-     <li>כל מאמר, קישור ותיקון נרשמים לפי חודש, וכל מאמר מגיע לאישורכם לפני שהוא עולה.</li>
-     <li>אנחנו כבר מתחזקים את האתר, אז מי שמקדם הוא גם מי שמתקן. אין צורך לתאם בין שני ספקים.</li>
-    </ul>
-   </div>
-  </div>
-  <p class="p26s-note">מקום ראשון אף אחד לא יכול להבטיח בכנות. מה שאנחנו מתחייבים אליו הוא העבודה בכל חודש, וכל פעולה מופיעה באזור האישי. המקומות מתוך הדוח של זאפ, מעודכנים ליולי 2026.</p>
- </div>
-</section>
-
-
-<section class="p26s-sec p26s-sec--s" id="what" aria-labelledby="bwo-what-t">
- <div class="p26s-w">
-  <div class="p26s-sh"><h2 id="bwo-what-t">מה מקבלים בכל חודש</h2><p>חמישה דברים קבועים בכל אחת מהחבילות. מה שמשתנה בין החבילות הוא הכמות.</p></div>
-  <ul class="p26s-mon" style="--n:5">
-   <li class="p26s-card p26s-card--w"><span class="p26s-card__n">01</span><h3>מחקר ביטויים של מי שמוכן לקנות</h3><p>בודקים מה הלקוחות מקלידים בגוגל וכמה מחפשים כל ביטוי. מתחילים מביטויים של מי שכבר מחפש לקנות, ולא מהמילה הכללית שעליה כולם נלחמים. לכל ביטוי יש עמוד אחד באתר שאחראי עליו.</p></li>
-   <li class="p26s-card p26s-card--w"><span class="p26s-card__n">02</span><h3>מאמרים</h3><p>כל מאמר עונה על שאלה אמיתית של לקוח ומוביל לעמוד המוצר או הקטגוריה שמתאימים לה. כל עובדה נבדקת מול מקור, ואדם קורא כל מאמר לפני שהוא עולה.</p></li>
-   <li class="p26s-card p26s-card--w"><span class="p26s-card__n">03</span><h3>קישורים מאתרים אחרים</h3><p>קישור מאתר אחר הוא כמו המלצה. דואגים למאמרים באתרים אחרים שמתארים את העסק בצורה עניינית ומקשרים אליו.</p></li>
-   <li class="p26s-card p26s-card--w"><span class="p26s-card__n">04</span><h3>תיקונים ושיפורים באתר</h3><p>מהירות, עמודים שגוגל לא מוצא, קישורים שבורים, סימון בקוד שעוזר לגוגל להבין את העמוד, ועמודים שלא מסבירים מספיק. את התיקונים אנחנו עושים בעצמנו.</p></li>
-   <li class="p26s-card p26s-card--w p26s-card--p"><span class="p26s-card__n">05</span><h3>פעולה אחת שמבדלת אתכם</h3><p>מדריך שאף מתחרה לא כתב, טבלת השוואה, כלי קטן באתר או צילומים אמיתיים. משהו שמי שמשווה ימצא אצלכם ולא אצל המתחרים.</p></li>
-  </ul>
- </div>
-</section>
-
-<section class="p26s-sec" id="packages" aria-labelledby="bwo-pk-t">
- <div class="p26s-w">
-  <div class="p26s-sh"><h2 id="bwo-pk-t">שלוש <span class="p26-hl">חבילות</span></h2><p>כל החבילות חודשיות וכוללות אזור אישי עם הדוחות. המחירים לפני מע"מ.</p></div>
-  <div class="bwo-pk">
-   <article class="p26s-card p26s-card--w bwo-pk__c">
-    <span class="p26s-chip">בסיסית</span>
-    <p class="bwo-pk__price"><b>2,500 ₪</b><span>לחודש</span></p>
-    <ul class="bwo-pk__l">
-     <li><b>3</b> מאמרים</li>
-     <li><b>2</b> קישורים מאתרים אחרים</li>
-     <li><b>5</b> שעות אופטימיזציה</li>
-     <li>אזור אישי ודוחות</li>
-    </ul>
-   </article>
-   <article class="p26s-card p26s-card--w bwo-pk__c">
-    <span class="p26s-chip">מתקדמת</span>
-    <p class="bwo-pk__price"><b>4,500 ₪</b><span>לחודש</span></p>
-    <ul class="bwo-pk__l">
-     <li><b>5</b> מאמרים</li>
-     <li><b>3</b> קישורים מאתרים אחרים</li>
-     <li><b>5</b> שעות אופטימיזציה</li>
-     <li><b>8</b> שעות שיפור המכירות באתר</li>
-     <li>אזור אישי ודוחות</li>
-    </ul>
-   </article>
-   <article class="p26s-card p26s-card--i bwo-pk__c">
-    <span class="p26s-chip">מקיפה</span>
-    <p class="bwo-pk__price"><b>8,000 ₪</b><span>לחודש</span></p>
-    <ul class="bwo-pk__l">
-     <li><b>10</b> מאמרים</li>
-     <li><b>7</b> קישורים מאתרים אחרים</li>
-     <li><b>10</b> שעות אופטימיזציה</li>
-     <li><b>10</b> שעות שיפור המכירות באתר</li>
-     <li>אזור אישי ודוחות</li>
-    </ul>
-   </article>
-  </div>
-  <p class="p26s-note">שעות אופטימיזציה: שיפור עמודים שכבר קיימים באתר ותיקונים טכניים. שעות שיפור המכירות: עבודה על האתר עצמו, כדי שיותר מהגולשים שמגיעים מגוגל יפנו או יקנו.</p>
+  <ol class="bwo-why">
+   <li><b>אנחנו כבר מכירים את האתר שלכם</b><span>אנחנו מתחזקים אותו, אז את התיקונים באתר עושה אותו צוות שמקדם. בלי לתאם בין שני ספקים.</span></li>
+   <li><b>רואים מה נעשה, לא רק מיקומים</b><span>כל מאמר, קישור ותיקון רשומים באזור אישי, לצד תוצאות מגוגל כל שבוע.</span></li>
+   <li><b>שום דבר לא עולה בלי שראיתם</b><span>כל מאמר מגיע לאישורכם לפני שהוא עולה, וכל עובדה בו נבדקת מול מקור.</span></li>
+  </ol>
  </div>
 </section>
 
 <section class="p26s-sec p26s-sec--s" id="portal" aria-labelledby="bwo-pt-t">
  <div class="p26s-w">
-  <div class="p26s-sh"><h2 id="bwo-pt-t">מה רואים באזור האישי</h2><p>כניסה אישית שבה רואים מה עשינו החודש ומה זה עשה בגוגל, בלי לחכות לדוח ובלי לשאול.</p></div>
-  <div class="bwo-gal">
-   <figure class="bwo-gal__f"><a href="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-weekly.webp" target="_blank" rel="noopener"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-weekly.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: תוצאות כל שבוע" width="855" height="560" loading="lazy"></a><figcaption><b>תוצאות כל שבוע</b>כמה פעמים האתר הופיע בגוגל, כמה לחצו עליו ובאיזה מקום הוא נמצא, מול השבוע הקודם.</figcaption></figure>
-   <figure class="bwo-gal__f"><a href="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-keywords.webp" target="_blank" rel="noopener"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-keywords.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: חיפושים שעלו וירדו" width="785" height="660" loading="lazy"></a><figcaption><b>חיפושים שעלו וירדו</b>מעקב אחרי עד 50 חיפושים שתבחרו, עם המקום בגוגל לפני ואחרי.</figcaption></figure>
-   <figure class="bwo-gal__f"><a href="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-articles.webp" target="_blank" rel="noopener"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-articles.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: מאמרים לאישור" width="1068" height="1060" loading="lazy"></a><figcaption><b>מאמרים לאישור</b>כל מאמר מגיע אליכם לפני שהוא עולה. אפשר לקרוא, להאזין, להעיר על משפט ולאשר.</figcaption></figure>
-   <figure class="bwo-gal__f"><a href="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-links.webp" target="_blank" rel="noopener"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-links.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: קישורים מאתרים אחרים" width="772" height="640" loading="lazy"></a><figcaption><b>קישורים מאתרים אחרים</b>באיזה אתר פורסם כל קישור, לאיזה עמוד הוא מוביל ומה השתנה בגוגל מאז. פעם ביום בודקים שהוא עדיין באוויר.</figcaption></figure>
-   <figure class="bwo-gal__f"><a href="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-ai.webp" target="_blank" rel="noopener"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-ai.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: כניסות מכלי AI" width="785" height="550" loading="lazy"></a><figcaption><b>כניסות מכלי AI</b>כמה אנשים הגיעו לאתר מכלים כמו ChatGPT.</figcaption></figure>
-   <figure class="bwo-gal__f"><a href="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-actions.webp" target="_blank" rel="noopener"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-actions.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: מה עשינו בכל חודש" width="1060" height="520" loading="lazy"></a><figcaption><b>מה עשינו בכל חודש</b>כל פעולה באתר לפי חודש: תוכן, שיפור עמודים קיימים ועבודה טכנית.</figcaption></figure>
+  <div class="p26s-sh"><h2 id="bwo-pt-t">האזור האישי</h2><p>מה רואים בכל רגע, בלי לחכות לדוח.</p></div>
+  <div class="svc2-portal__grid bwo-tabs" data-bwo-tabs="">
+   <div class="svc2-portal__list" role="tablist" aria-orientation="vertical" aria-label="מה יש באזור האישי">
+    <button type="button" role="tab" id="bwo-t-0" aria-controls="bwo-p-0" aria-selected="true"><span class="svc2-portal__n">01</span><span><b>תוצאות כל שבוע</b><span>כמה פעמים האתר הופיע בגוגל, כמה לחצו ובאיזה מקום, מול השבוע הקודם.</span></span></button>
+    <button type="button" role="tab" id="bwo-t-1" aria-controls="bwo-p-1" aria-selected="false" tabindex="-1"><span class="svc2-portal__n">02</span><span><b>החיפושים שלכם</b><span>עד 50 חיפושים שתבחרו, עם המקום בגוגל לפני ואחרי.</span></span></button>
+    <button type="button" role="tab" id="bwo-t-2" aria-controls="bwo-p-2" aria-selected="false" tabindex="-1"><span class="svc2-portal__n">03</span><span><b>מאמרים לאישור</b><span>קוראים או מאזינים, מעירים על משפט, ומאשרים.</span></span></button>
+    <button type="button" role="tab" id="bwo-t-3" aria-controls="bwo-p-3" aria-selected="false" tabindex="-1"><span class="svc2-portal__n">04</span><span><b>מה עשינו בכל חודש</b><span>כל פעולה באתר: תוכן, שיפור עמודים ועבודה טכנית.</span></span></button>
+   </div>
+   <div class="svc2-portal__screen">
+    <div class="svc2-portal__bar" aria-hidden="true"><i></i><i></i><i></i><span>האזור האישי</span></div>
+    <figure class="svc2-portal__shot" id="bwo-p-0" role="tabpanel" aria-labelledby="bwo-t-0"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-weekly.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: תוצאות כל שבוע" width="855" height="560"></figure>
+    <figure class="svc2-portal__shot" id="bwo-p-1" role="tabpanel" aria-labelledby="bwo-t-1" hidden=""><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-keywords.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: חיפושים שעלו וירדו" width="785" height="660" loading="lazy"></figure>
+    <figure class="svc2-portal__shot" id="bwo-p-2" role="tabpanel" aria-labelledby="bwo-t-2" hidden=""><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-articles.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: מאמרים לאישור" width="1068" height="1060" loading="lazy"></figure>
+    <figure class="svc2-portal__shot" id="bwo-p-3" role="tabpanel" aria-labelledby="bwo-t-3" hidden=""><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-actions.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: מה עשינו בכל חודש" width="1060" height="520" loading="lazy"></figure>
+    <p class="svc2-portal__note">הצילומים מחשבון הדגמה, לא מלקוח אמיתי.</p>
+   </div>
   </div>
-  <p class="p26s-note">הצילומים מחשבון הדגמה עם חנויות לדוגמה, לא מלקוח אמיתי.</p>
  </div>
 </section>
 
 <section class="p26s-sec" id="results" aria-labelledby="bwo-res-t">
  <div class="p26s-w">
-  <div class="p26s-sh"><h2 id="bwo-res-t">לקוחות שלנו, <span class="p26-hl">לפני ואחרי</span></h2><p>כל לקוח מול המצב שלו לפני כן, מתוך גוגל אנליטיקס ו-Search Console של הלקוחות.</p></div>
-  <div class="p26s-ba">
-   <article class="p26s-ba__c"><span class="p26s-chip">חנות קוסמטיקה</span><p class="p26s-ba__m">הכנסות מחיפוש בגוגל, בחודש</p><div class="p26s-bars" aria-hidden="true"><span style="--h:45%"><b>14,502 ₪</b></span><span class="is-on" style="--h:100%"><b>31,893 ₪</b></span></div><div class="p26s-bars__l"><span>אוגוסט 2026</span><span>נובמבר 2026</span></div><span class="p26s-up">+120%</span><p class="p26s-ba__note">111 הזמנות מחיפוש בגוגל בנובמבר, מול 54 באוגוסט 2026.</p></article>
-   <article class="p26s-ba__c"><span class="p26s-chip">חנות ריהוט</span><p class="p26s-ba__m">הכנסות מחיפוש בגוגל, בחודש</p><div class="p26s-bars" aria-hidden="true"><span style="--h:44%"><b>77,495 ₪</b></span><span class="is-on" style="--h:100%"><b>175,924 ₪</b></span></div><div class="p26s-bars__l"><span>מאי 2026</span><span>אוגוסט 2026</span></div><span class="p26s-up">+127%</span><p class="p26s-ba__note">41 הזמנות מחיפוש בגוגל באוגוסט, מול 18 במאי 2026.</p></article>
-   <article class="p26s-ba__c"><span class="p26s-chip">רופא מומחה</span><p class="p26s-ba__m">פניות בחודש</p><div class="p26s-bars" aria-hidden="true"><span style="--h:11%"><b>4</b></span><span class="is-on" style="--h:100%"><b>36</b></span></div><div class="p26s-bars__l"><span>לפני שהתחלנו</span><span>נובמבר 2026</span></div><span class="p26s-up">+800%</span><p class="p26s-ba__note">4 פניות בחודש זה מה שהרופא סיפר שהיה לו לפני שהתחלנו. ב-1 עד 28 בנובמבר הגיעו מחיפוש בגוגל 36 פניות.</p></article>
-   <article class="p26s-ba__c"><span class="p26s-chip">חברת טיולים</span><p class="p26s-ba__m">כניסות מחיפוש בגוגל, ב-28 ימים</p><div class="p26s-bars" aria-hidden="true"><span style="--h:66%"><b>2,879</b></span><span class="is-on" style="--h:100%"><b>4,360</b></span></div><div class="p26s-bars__l"><span>מאי 2026</span><span>אוגוסט 2026</span></div><span class="p26s-up">+51%</span><p class="p26s-ba__note">הקליקים מגוגל ב-28 ימים, 1 עד 28 במאי מול 31 ביולי עד 27 באוגוסט 2026. החשיפות בגוגל עלו באותה תקופה ב-49%.</p></article>
-  </div>
- </div>
-</section>
-
-<section class="p26s-sec p26s-sec--s" id="ai" aria-labelledby="bwo-ai-t">
- <div class="p26s-w p26s-ai">
-  <div>
-   <span class="p26-kick">ומה עם צ'אט ג'יפיטי?</span>
-   <h2 id="bwo-ai-t">אותו בסיס, גם בתשובות של AI</h2>
-   <p class="p26s-ai__t">כדי להופיע בתשובות האלה לא צריך שיטה נפרדת. תוכן שעונה על השאלה עד הסוף, אתר שגוגל סורקת בלי תקלות, ואתרים אחרים שמזכירים אתכם.</p>
-   <p><a class="p26s-more" href="https://ronen-web.com/case-study/chatgpt-sales-furniture-store/">למקרה הבוחן של חנות הרהיטים</a></p>
-  </div>
-  <div class="p26s-card p26s-card--w p26s-ai__c">
-   <p class="p26s-ai__l">חנות רהיטים · כניסות מ-chatgpt.com, ממוצע לחודש</p>
-   <div class="p26s-bars p26s-bars--ai" aria-hidden="true"><span style="--h:22%"><b>20</b></span><span class="is-on" style="--h:100%"><b>91</b></span></div>
-   <div class="p26s-bars__l"><span>15 החודשים שלפני</span><span>4 החודשים שאחרי</span></div>
-   <p class="p26s-note">מקור: Google Analytics 4 של החנות, עד 30.11.2026.</p>
-  </div>
- </div>
-</section>
-
-<section class="p26s-sec" id="process" aria-labelledby="bwo-pr-t">
- <div class="p26s-w">
-  <div class="p26s-sh"><h2 id="bwo-pr-t">איך מתחילים</h2></div>
-  <ol class="p26s-steps" style="--cols:4">
-   <li><h3>שיחה ובדיקה</h3><p>בודקים את האתר ואת הנתונים שלו בגוגל, ומבינים אילו מוצרים וקטגוריות הכי חשובים לכם.</p></li>
-   <li><h3>תוכנית לשלושה חודשים</h3><p>אילו ביטויים, אילו עמודים, אילו תיקונים ומה יבדל אתכם. בכתב, ואתם מאשרים.</p></li>
-   <li><h3>עבודה חודשית</h3><p>כל מאמר מופיע באזור האישי לפני שהוא עולה. אפשר לקרוא, להעיר או פשוט לתת לנו להמשיך.</p></li>
-   <li><h3>בדיקה בסוף החודש</h3><p>מה עלה, מה ירד, מאיפה הגיעו פניות ומה משנים בחודש הבא.</p></li>
-  </ol>
- </div>
-</section>
-
-<section class="p26s-sec bwo-end" id="contact" aria-labelledby="bwo-c-t">
- <div class="p26s-w">
-  <div class="p26s-card p26s-card--p bwo-end__c">
-   <h2 id="bwo-c-t">נדבר?</h2>
-   <p>אשמח לעבור על ההצעה יחד ולענות על כל שאלה.</p>
-   <div class="p26s-hero__actions">
-    <a class="p26-btn p26-btn--l" href="https://wa.link/uxhqwr">לוואטסאפ</a>
-    <a class="p26-btn bwo-btn-w" href="tel:0507593160">050-7593160</a>
+  <div class="p26s-card p26s-card--w bwo-story">
+   <div class="bwo-story__t">
+    <span class="p26s-chip">סיפור הצלחה</span>
+    <h2 id="bwo-res-t">חנות ריהוט: ההכנסות מגוגל <span class="p26-hl">יותר מהוכפלו</span></h2>
+    <p>במאי 2026 החנות מכרה מחיפוש בגוגל ב-77,495 ₪. באוגוסט, שלושה חודשים אחר כך, ב-175,924 ₪. ההזמנות מגוגל עלו מ-18 ל-41.</p>
+    <p class="p26s-note">מקור: גוגל אנליטיקס של החנות. שם החנות לא מפורסם.</p>
    </div>
-   <p class="bwo-end__s">רונן סימנדוייב</p>
+   <div class="bwo-story__n">
+    <div class="p26s-bars" aria-hidden="true"><span style="--h:44%"><b>77,495 ₪</b></span><span class="is-on" style="--h:100%"><b>175,924 ₪</b></span></div>
+    <div class="p26s-bars__l"><span>מאי 2026</span><span>אוגוסט 2026</span></div>
+    <span class="p26s-up">+127%</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="p26s-sec bwo-end" id="packages" aria-labelledby="bwo-pk-t">
+ <div class="p26s-w">
+  <div class="p26s-sh"><h2 id="bwo-pk-t">שלוש <span class="p26-hl">חבילות</span></h2><p>חודשיות, כולן עם אזור אישי ודוחות. המחירים לפני מע"מ.</p></div>
+  <div class="bwo-pk">
+   <article class="p26s-card p26s-card--w bwo-pk__c">
+    <span class="p26s-chip">בסיסית</span>
+    <p class="bwo-pk__price"><b>2,500 ₪</b><span>לחודש</span></p>
+    <ul class="bwo-pk__l"><li><b>3</b> מאמרים</li><li><b>2</b> קישורים מאתרים אחרים</li><li><b>5</b> שעות אופטימיזציה</li></ul>
+   </article>
+   <article class="p26s-card p26s-card--w bwo-pk__c">
+    <span class="p26s-chip">מתקדמת</span>
+    <p class="bwo-pk__price"><b>4,500 ₪</b><span>לחודש</span></p>
+    <ul class="bwo-pk__l"><li><b>5</b> מאמרים</li><li><b>3</b> קישורים מאתרים אחרים</li><li><b>5</b> שעות אופטימיזציה</li><li><b>8</b> שעות שיפור המכירות באתר</li></ul>
+   </article>
+   <article class="p26s-card p26s-card--i bwo-pk__c">
+    <span class="p26s-chip">מקיפה</span>
+    <p class="bwo-pk__price"><b>8,000 ₪</b><span>לחודש</span></p>
+    <ul class="bwo-pk__l"><li><b>10</b> מאמרים</li><li><b>7</b> קישורים מאתרים אחרים</li><li><b>10</b> שעות אופטימיזציה</li><li><b>10</b> שעות שיפור המכירות באתר</li></ul>
+   </article>
+  </div>
+  <div class="bwo-cta">
+   <p>שאלות? <b>רונן סימנדוייב</b></p>
+   <a class="p26-btn p26-btn--p" href="https://wa.link/uxhqwr">לוואטסאפ</a>
+   <a class="p26-btn p26-btn--o bwo-ltr" href="tel:0507593160">050-7593160</a>
   </div>
  </div>
 </section>
@@ -883,4 +804,18 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe>
 
 
-<div><div class="grecaptcha-badge" data-style="bottomright" style="width: 256px; height: 60px; display: block; transition: right 0.3s; position: fixed; bottom: 14px; right: -186px; box-shadow: gray 0px 0px 5px; border-radius: 2px; overflow: hidden;"><div class="grecaptcha-logo"><iframe title="reCAPTCHA" width="256" height="60" role="presentation" name="a-u6zuygpjxqlk" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6Lfr19MtAAAAAGG02OL9cBMyH_m5H9myV7LnDbsW&amp;co=aHR0cHM6Ly9yb25lbi13ZWIuY29tOjQ0Mw..&amp;hl=en&amp;v=iIMlVqyIGPIhVKfa-y7tyNNN&amp;size=invisible&amp;anchor-ms=20000&amp;execute-ms=30000&amp;ovv=CADq00gF&amp;cb=unlpse752gz9"></iframe></div><div class="grecaptcha-error"></div><textarea id="g-recaptcha-response-100000" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div><iframe style="display: none;"></iframe></div></body></html>
+<div><div class="grecaptcha-badge" data-style="bottomright" style="width: 256px; height: 60px; display: block; transition: right 0.3s; position: fixed; bottom: 14px; right: -186px; box-shadow: gray 0px 0px 5px; border-radius: 2px; overflow: hidden;"><div class="grecaptcha-logo"><iframe title="reCAPTCHA" width="256" height="60" role="presentation" name="a-k38fcvinh6zf" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6Lfr19MtAAAAAGG02OL9cBMyH_m5H9myV7LnDbsW&amp;co=aHR0cHM6Ly9yb25lbi13ZWIuY29tOjQ0Mw..&amp;hl=en&amp;v=iIMlVqyIGPIhVKfa-y7tyNNN&amp;size=invisible&amp;anchor-ms=20000&amp;execute-ms=30000&amp;ovv=CADq00gF&amp;cb=4gwufygyod2y"></iframe></div><div class="grecaptcha-error"></div><textarea id="g-recaptcha-response-100000" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div><iframe style="display: none;"></iframe></div><script>
+document.querySelectorAll('[data-bwo-tabs]').forEach(function (g) {
+  var tabs = g.querySelectorAll('[role=tab]');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+});
+</script></body></html>
