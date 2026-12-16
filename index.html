@@ -507,6 +507,51 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   .bwo-pa__shot { position: relative; overflow: hidden; aspect-ratio: calc(var(--cw) / var(--ch)); }
   .bwo-pa__shot img { position: absolute; max-width: none; width: calc(100% * var(--w) / var(--cw)); height: auto; left: calc(-100% * var(--x) / var(--cw)); top: calc(-100% * var(--y) / var(--ch)); }
 }
+/* תצוגות האזור האישי (16.12): נבנות ב-HTML ולא בצילום, כדי שיהיו קריאות גם בטלפון */
+.bwo-pa__it { container-type: inline-size; }
+.bwo-pa__it--t .bwo-pa__tx { min-height: 0; }
+.bwf { background: var(--p26-s); border-top: 1px solid var(--p26-line); padding: 24px; display: grid; gap: 14px; color: var(--p26-i); font-size: 18px; line-height: 1.5; }
+.bwf * { box-sizing: border-box; }
+.bwf p { margin: 0; font-size: inherit; line-height: inherit; color: inherit; max-width: none; }
+.bwf__b { background: #fff; border-radius: 20px; padding: 18px 20px; box-shadow: 0 0 0 1px var(--p26-line); }
+.bwf__k { display: block; font-size: 16px; color: var(--p26-m); margin-bottom: 6px; }
+.bwf__pl { display: flex; align-items: center; gap: 16px; background: var(--p26-p); color: #fff; border-radius: 20px; padding: 16px 20px; }
+.bwf__pl button { flex: none; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--p26-l); color: var(--p26-i); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.bwf__pl button svg { width: 24px; height: 24px; }
+.bwf__pl button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bwf__pl div { flex: 1; min-width: 0; }
+.bwf__pl b { display: block; font-size: 20px; line-height: 1.3; }
+.bwf__bar { display: block; height: 6px; border-radius: 6px; background: rgba(255,255,255,.3); margin-top: 10px; overflow: hidden; }
+.bwf__bar i { display: block; height: 100%; width: 0; background: var(--p26-l); }
+.bwf__t { font-variant-numeric: tabular-nums; font-size: 16px; }
+.bwf__h { font-family: var(--p26-display); font-size: 24px; line-height: 1.2; margin: 0 0 8px; }
+.bwf mark { background: #e6deff; color: inherit; border-bottom: 2px solid var(--p26-p); padding: 1px 0; }
+.bwf__art { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 14px; align-items: start; }
+.bwf__c { border-radius: 20px; padding: 14px 18px; background: #fff; box-shadow: 0 0 0 2px var(--p26-p); }
+.bwf__c + .bwf__c { margin-top: 10px; box-shadow: 0 0 0 1px var(--p26-line); }
+.bwf__c b { display: block; font-size: 16px; color: #5A33E0; }
+.bwf__ok { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.bwf__ok span { background: var(--p26-l); border-radius: 99px; padding: 8px 20px; font-weight: 700; }
+.bwf video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 20px; background: var(--p26-i); }
+.bwf__pgs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.bwf__pgs a { display: block; color: var(--p26-i); text-decoration: none; font-size: 16px; }
+.bwf__pgs img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px var(--p26-line); margin-bottom: 6px; background: #fff; }
+.bwf__st { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.bwf__wv { display: flex; align-items: center; gap: 3px; height: 44px; margin-bottom: 10px; direction: ltr; }
+.bwf__wv i { flex: 1; border-radius: 9px; background: var(--p26-p); }
+.bwf__ai { display: grid; gap: 16px; }
+.bwf__ai div { display: grid; grid-template-columns: 110px minmax(0,1fr) 96px; gap: 14px; align-items: center; }
+.bwf__ai div > b { direction: ltr; text-align: right; }
+.bwf__ai s { display: block; height: 16px; border-radius: 16px; background: #ece7ff; overflow: hidden; }
+.bwf__ai s i { display: block; height: 100%; border-radius: 16px; background: var(--p26-p); }
+.bwf__n { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.bwf__n b { display: block; font-family: var(--p26-display); font-size: 44px; line-height: 1.1; }
+@container (max-width: 560px) {
+  .bwf { padding: 16px; font-size: 17px; }
+  .bwf__art, .bwf__st { grid-template-columns: minmax(0,1fr); }
+  .bwf__ai div { grid-template-columns: 92px minmax(0,1fr) 84px; gap: 10px; }
+  .bwf__pgs { gap: 8px; } .bwf__pgs a { font-size: 15px; }
+}
 </style><style>@font-face{font-family:"Fb Coherenti Sans";src:url("fonts/coherenti-regular.woff") format("woff");font-weight:400;font-display:swap}@font-face{font-family:"Coherenti Black";src:url("fonts/coherenti-black.woff") format("woff");font-weight:400;font-display:swap}</style></head>
 
 <body class="rtl wp-singular service-template-default single single-service postid-1991 wp-embed-responsive wp-theme-ronen lang-he">
@@ -540,10 +585,25 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
  <div class="p26s-w">
   <div class="bwo-pa__head"><h2 id="bwo-pt-t">האזור האישי שלכם</h2><p>מקום אחד שבו רואים מה עשינו, מה זה הביא, ומה מחכה לאישור שלכם.</p></div>
   <div class="bwo-pa" data-bwo-tabs="">
-   <div class="bwo-pa__nav" role="tablist" aria-label="מה יש באזור האישי"><button type="button" role="tab" id="bwo-t-0" aria-controls="bwo-p-0" aria-selected="true"><span>שומעים ומאשרים כל מאמר</span></button><button type="button" role="tab" id="bwo-t-1" aria-controls="bwo-p-1" aria-selected="false" tabindex="-1"><span>כל הדוחות במקום אחד</span></button><button type="button" role="tab" id="bwo-t-2" aria-controls="bwo-p-2" aria-selected="false" tabindex="-1"><span>המומחיות שלכם נכנסת למאמרים</span></button><button type="button" role="tab" id="bwo-t-3" aria-controls="bwo-p-3" aria-selected="false" tabindex="-1"><span>רואים איפה אתם בגוגל</span></button><button type="button" role="tab" id="bwo-t-4" aria-controls="bwo-p-4" aria-selected="false" tabindex="-1"><span>רואים מי מגיע מצ'אט ג'יפיטי</span></button></div>
-   <div class="bwo-pa__items"><article class="bwo-pa__it is-on" id="bwo-p-0" role="tabpanel" aria-labelledby="bwo-t-0"><div class="bwo-pa__tx"><h3>שומעים ומאשרים כל מאמר</h3><p>מאזינים למאמר, מעירים על משפט ומאשרים לפני שהוא עולה.</p></div><figure class="bwo-pa__shot" style="--w:1068;--h:1060;--x:0;--y:70;--cw:560;--ch:150"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-articles.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: האזנה ואישור מאמר" width="1068" height="1060" loading="lazy"></figure></article><article class="bwo-pa__it bwo-pa__it--t" id="bwo-p-1" role="tabpanel" aria-labelledby="bwo-t-1"><div class="bwo-pa__tx"><h3>כל הדוחות במקום אחד</h3><p>כל דוח חודשי נשמר באזור האישי, להורדה כ-PDF.</p></div></article><article class="bwo-pa__it bwo-pa__it--t" id="bwo-p-2" role="tabpanel" aria-labelledby="bwo-t-2"><div class="bwo-pa__tx"><h3>המומחיות שלכם נכנסת למאמרים</h3><p>עונים בכתב על שאלות מאיתנו, והתשובות נכנסות למאמרים.</p></div></article><article class="bwo-pa__it" id="bwo-p-3" role="tabpanel" aria-labelledby="bwo-t-3"><div class="bwo-pa__tx"><h3>רואים איפה אתם בגוגל</h3><p>עד 50 חיפושים שבחרתם, עם המקום בגוגל ומגמה שבועית.</p></div><figure class="bwo-pa__shot" style="--w:785;--h:660;--x:515;--y:118;--cw:270;--ch:225"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-keywords.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: חיפושים שעלו בגוגל" width="785" height="660" loading="lazy"></figure></article><article class="bwo-pa__it" id="bwo-p-4" role="tabpanel" aria-labelledby="bwo-t-4"><div class="bwo-pa__tx"><h3>רואים מי מגיע מצ'אט ג'יפיטי</h3><p>כמה גולשים הגיעו מכלי AI, וכמה פעמים הם קראו עמודים באתר.</p></div><figure class="bwo-pa__shot" style="--w:785;--h:550;--x:265;--y:135;--cw:505;--ch:135"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-ai.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: כניסות מכלי AI" width="785" height="550" loading="lazy"></figure></article></div>
+   <div class="bwo-pa__nav" role="tablist" aria-label="מה יש באזור האישי"><button type="button" role="tab" id="bwo-t-0" aria-controls="bwo-p-0" aria-selected="true"><span>שומעים כל מאמר ומגיבים עליו</span></button><button type="button" role="tab" id="bwo-t-1" aria-controls="bwo-p-1" aria-selected="false" tabindex="-1"><span>כל דוח מגיע עם סרטון הסבר</span></button><button type="button" role="tab" id="bwo-t-2" aria-controls="bwo-p-2" aria-selected="false" tabindex="-1"><span>המומחיות שלכם נכנסת למאמרים</span></button><button type="button" role="tab" id="bwo-t-3" aria-controls="bwo-p-3" aria-selected="false" tabindex="-1"><span>רואים איפה אתם בגוגל</span></button><button type="button" role="tab" id="bwo-t-4" aria-controls="bwo-p-4" aria-selected="false" tabindex="-1"><span>רואים מי מגיע מכלי AI</span></button></div>
+   <div class="bwo-pa__items"><article class="bwo-pa__it is-on" id="bwo-p-0" role="tabpanel" aria-labelledby="bwo-t-0"><div class="bwo-pa__tx"><h3>שומעים כל מאמר ומגיבים עליו</h3><p>מאזינים בדרך, כותבים הערה על כל משפט, ומאשרים לפני שהמאמר עולה.</p></div><div class="bwf">
+ <div class="bwf__pl" data-bwf-audio="article-sample.mp3"><button type="button" aria-label="האזנה לקטע מהמאמר"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><div><b>לחצו ושמעו קטע מהמאמר</b><span class="bwf__bar"><i></i></span></div><span class="bwf__t bwo-ltr">0:08</span></div>
+ <div class="bwf__art">
+  <div class="bwf__b"><h4 class="bwf__h">איך בוחרים בריכה לחצר</h4><p>לפני שקונים בריכה לחצר, מודדים את השטח. <mark>כדאי להשאיר מקום פנוי מסביב לבריכה</mark>, כדי שיהיה נוח להיכנס, לצאת ולנקות.</p></div>
+  <div><div class="bwf__c"><b>ההערה שלכם</b><p>תוסיפו שהמשטח צריך להיות ישר.</p></div><div class="bwf__c"><b>התשובה שלנו</b><p>הוספנו. אפשר לאשר.</p></div></div>
+ </div>
+ <div class="bwf__b bwf__ok"><p>מסמנים כל משפט וכותבים עליו הערה.</p><span>מאשר את המאמר</span></div>
+</div></article><article class="bwo-pa__it" id="bwo-p-1" role="tabpanel" aria-labelledby="bwo-t-1"><div class="bwo-pa__tx"><h3>כל דוח מגיע עם סרטון הסבר</h3><p>סרטון של דקה מסביר מה קרה החודש. הדוח המלא נשמר באזור האישי, להורדה כ-PDF.</p></div><div class="bwf">
+ <video controls playsinline preload="none" poster="report-poster.jpg" src="report-sample.mp4" aria-label="סרטון שמסביר דוח חודשי לדוגמה"></video>
+ <div class="bwf__pgs"><a href="report-3.jpg" target="_blank" rel="noopener"><img src="report-3.jpg" alt="עמוד המדדים בדוח, שם הלקוח מוסתר" width="1600" height="900" loading="lazy">המספרים</a><a href="report-4.jpg" target="_blank" rel="noopener"><img src="report-4.jpg" alt="עמוד הפעולות בדוח, פרטים מוסתרים" width="1600" height="900" loading="lazy">מה עשינו</a><a href="report-12.jpg" target="_blank" rel="noopener"><img src="report-12.jpg" alt="עמוד הסיכום בדוח, פרטים מוסתרים" width="1600" height="900" loading="lazy">החודש הבא</a></div>
+ <p class="bwf__k">דוח אמיתי של חנות אונליין, נובמבר 2026. הפרטים המזהים הוסתרו.</p>
+</div></article><article class="bwo-pa__it" id="bwo-p-2" role="tabpanel" aria-labelledby="bwo-t-2"><div class="bwo-pa__tx"><h3>המומחיות שלכם נכנסת למאמרים</h3><p>מקליטים לנו כמה דקות על הערך המוסף שלכם: מה שואלים אתכם, מה מיוחד במוצרים ומה חשוב לדעת. משם אנחנו ממשיכים.</p></div><div class="bwf"><div class="bwf__st">
+ <div class="bwf__b"><span class="bwf__k">אתם מקליטים</span><div class="bwf__wv" aria-hidden="true"><i style="height:50%"></i><i style="height:58%"></i><i style="height:33%"></i><i style="height:70%"></i><i style="height:81%"></i><i style="height:39%"></i><i style="height:31%"></i><i style="height:28%"></i><i style="height:22%"></i><i style="height:71%"></i><i style="height:90%"></i><i style="height:57%"></i><i style="height:27%"></i><i style="height:48%"></i><i style="height:86%"></i><i style="height:88%"></i><i style="height:66%"></i><i style="height:55%"></i><i style="height:42%"></i><i style="height:33%"></i><i style="height:53%"></i><i style="height:47%"></i><i style="height:23%"></i><i style="height:53%"></i><i style="height:54%"></i><i style="height:44%"></i><i style="height:41%"></i><i style="height:59%"></i><i style="height:57%"></i><i style="height:100%"></i><i style="height:67%"></i><i style="height:31%"></i><i style="height:97%"></i><i style="height:63%"></i></div><p>"שואלים אותנו הרבה איך שומרים את הבריכה בחורף. קודם כל, לייבש אותה לגמרי."</p></div>
+ <div class="bwf__b"><span class="bwf__k">אנחנו מוציאים את העיקר</span><p>טיפ מהשטח: לייבש את הבריכה לגמרי לפני שמקפלים.</p></div>
+ <div class="bwf__b"><span class="bwf__k">זה נכנס למאמר</span><p>בסוף העונה <mark>מייבשים את הבריכה לגמרי לפני שמקפלים אותה</mark>, ורק אז מאחסנים.</p></div>
+</div></div></article><article class="bwo-pa__it" id="bwo-p-3" role="tabpanel" aria-labelledby="bwo-t-3"><div class="bwo-pa__tx"><h3>רואים איפה אתם בגוגל</h3><p>עד 50 חיפושים שבחרתם, עם המקום בגוגל ומגמה שבועית.</p></div><figure class="bwo-pa__shot" style="--w:785;--h:660;--x:515;--y:118;--cw:270;--ch:225"><img src="https://ronen-web.com/wp-content/themes/ronen/assets/img/svc2/portal-keywords.webp" alt="צילום מסך מהאזור האישי, חשבון הדגמה: חיפושים שעלו בגוגל" width="785" height="660" loading="lazy"></figure></article><article class="bwo-pa__it" id="bwo-p-4" role="tabpanel" aria-labelledby="bwo-t-4"><div class="bwo-pa__tx"><h3>רואים מי מגיע מכלי AI</h3><p>ChatGPT, Gemini, Perplexity ו-Claude: כמה גולשים הגיעו מכל כלי, וכמה פעמים הכלים קראו עמודים באתר.</p></div><div class="bwf"><div class="bwf__n"><div class="bwf__b"><b>83</b>גולשים הגיעו מכלי AI</div><div class="bwf__b"><b>352</b>פעמים כלי AI קראו עמוד באתר כדי לענות לגולש</div></div><div class="bwf__b bwf__ai"><div><b>ChatGPT</b><s><i style="width:100%"></i></s><span>51 ביקורים</span></div><div><b>Gemini</b><s><i style="width:29%"></i></s><span>15 ביקורים</span></div><div><b>Perplexity</b><s><i style="width:24%"></i></s><span>12 ביקורים</span></div><div><b>Claude</b><s><i style="width:10%"></i></s><span>5 ביקורים</span></div></div></div></article></div>
   </div>
-  <p class="bwo-pa__note">הצילומים מחשבון הדגמה, לא מלקוח אמיתי.</p>
+  <p class="bwo-pa__note">התצוגות להמחשה, עם נתוני הדגמה. הדוח והסרטון הם של לקוח אמיתי, בלי פרטים מזהים.</p>
  </div>
 </section>
 
@@ -637,5 +697,15 @@ document.querySelectorAll('[data-bwo-tabs]').forEach(function (g) {
       });
     });
   });
+});
+
+document.querySelectorAll('[data-bwf-audio]').forEach(function (w) {
+  var a = new Audio(w.getAttribute('data-bwf-audio')), b = w.querySelector('button'), p = b.querySelector('path'), bar = w.querySelector('.bwf__bar i');
+  a.preload = 'none';
+  b.addEventListener('click', function () { if (a.paused) a.play(); else a.pause(); });
+  a.addEventListener('play', function () { p.setAttribute('d', 'M6 4h4v16H6zM14 4h4v16h-4z'); b.setAttribute('aria-label', 'השהיה'); });
+  a.addEventListener('pause', function () { p.setAttribute('d', 'M7 4v16l13-8z'); b.setAttribute('aria-label', 'האזנה לקטע מהמאמר'); });
+  a.addEventListener('timeupdate', function () { if (a.duration) bar.style.width = 100 * a.currentTime / a.duration + '%'; });
+  document.querySelectorAll('[data-bwo-tabs] [role=tab]').forEach(function (x) { x.addEventListener('click', function () { a.pause(); document.querySelectorAll('.bwf video').forEach(function (v) { v.pause(); }); }); });
 });
 </script></body></html>
